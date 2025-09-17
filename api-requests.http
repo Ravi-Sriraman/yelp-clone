@@ -1,0 +1,104 @@
+### Yelp API Requests
+
+# Variables
+@baseUrl = http://localhost:8080
+@contentType = application/json
+
+### Create User
+POST {{baseUrl}}/api/users
+Content-Type: {{contentType}}
+
+{
+  "email": "john.doe@example.com",
+  "firstName": "John",
+  "lastName": "Doe",
+  "latitude": 37.7749,
+  "longitude": -122.4194
+}
+
+### Get User by ID
+GET {{baseUrl}}/api/users/2
+
+### Get User by Email
+GET {{baseUrl}}/api/users/email/john.doe@example.com
+
+### Create Business
+POST {{baseUrl}}/api/businesses
+Content-Type: {{contentType}}
+
+{
+  "name": "Joe's Coffee Shop",
+  "description": "A cozy coffee shop with excellent espresso and pastries",
+  "address": "123 Main Street",
+  "city": "San Francisco",
+  "state": "CA",
+  "zipCode": "94102",
+  "latitude": 37.7849,
+  "longitude": -122.4094,
+  "phoneNumber": "(555) 123-4567",
+  "website": "https://joescoffee.com",
+  "categories": ["coffee", "cafe", "breakfast"],
+  "ownerId": 1
+}
+
+### Get Business by ID
+GET {{baseUrl}}/api/businesses/1
+
+### Search Businesses (with query parameters)
+GET {{baseUrl}}/api/businesses/search?keyword=coffee&radiusKm=5&city=San Francisco&category=cafe&page=0&size=10&latitude=53.35546948344972&longitude=-6.179809570312501
+
+### Get Businesses by Owner
+GET {{baseUrl}}/api/businesses/owner/1
+
+### Health Check (if available)
+GET {{baseUrl}}/actuator/health
+
+### Create Another User for Testing
+POST {{baseUrl}}/api/users
+Content-Type: {{contentType}}
+
+{
+  "email": "jane.smith@example.com",
+  "firstName": "Jane",
+  "lastName": "Smith",
+  "latitude": 37.7849,
+  "longitude": -122.4194
+}
+
+### Create Another Business
+POST {{baseUrl}}/api/businesses
+Content-Type: {{contentType}}
+
+{
+  "name": "Maria's Italian Restaurant",
+  "description": "Authentic Italian cuisine with fresh ingredients",
+  "address": "456 Oak Avenue",
+  "city": "San Francisco",
+  "state": "CA",
+  "zipCode": "94103",
+  "latitude": 37.7649,
+  "longitude": -122.4294,
+  "phoneNumber": "(555) 987-6543",
+  "website": "https://mariasitalian.com",
+  "categories": ["italian", "restaurant", "dinner"],
+  "ownerId": 2
+}
+
+### Create Business
+POST {{baseUrl}}/api/businesses
+Content-Type: {{contentType}}
+
+{
+  "name": "Joe's Coffee Shop",
+  "description": "A cozy coffee shop with excellent espresso and pastries",
+  "address": "Mount Prospect Street",
+  "city": "Dublin",
+  "state": "Dublin",
+  "zipCode": "D03N297",
+  "latitude": 53.35546948344972,
+  "longitude": -6.179809570312501,
+  "phoneNumber": "(555) 123-4567",
+  "website": "https://joescoffee.com",
+  "categories": ["coffee", "cafe", "breakfast"],
+  "ownerId": 1
+}
